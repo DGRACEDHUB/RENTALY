@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxurious and Affordable Car Rental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-slide {
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+        }
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-car text-3xl text-blue-600 mr-2"></i>
+                <span class="text-2xl font-bold text-gray-800">Rentaly</span>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-blue-600 font-medium">Home</a>
+                <a href="#fleet" class="text-gray-700 hover:text-blue-600">Fleet</a>
+                <a href="#features" class="text-gray-700 hover:text-blue-600">Features</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-blue-600">Testimonials</a>
+                <a href="#faq" class="text-gray-700 hover:text-blue-600">FAQ</a>
+            </nav>
+            <button class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+            <button class="hidden md:block bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition">
+                Book Now
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="relative h-screen pt-16">
+        <div id="slider" class="h-full w-full overflow-hidden">
+            <!-- Slide 1 -->
+            <div class="hero-slide absolute inset-0 flex items-center justify-center bg-black bg-opacity-40" style="background-image: url('https://car-rental-demo1.vercel.app/images/slider/1.jpg');">
+                <div class="text-center text-white px-4 max-w-4xl">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4">Premium Cars</h1>
+                    <p class="text-xl md:text-2xl mb-8">Discover the world in unparalleled comfort and style.</p>
+                    <a href="#fleet" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full text-lg font-medium transition inline-block">Discover</a>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide absolute inset-0 flex items-center justify-center bg-black bg-opacity-40 hidden" style="background-image: url('https://car-rental-demo1.vercel.app/images/slider/2.jpg');">
+                <div class="text-center text-white px-4 max-w-4xl">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4">First Class</h1>
+                    <p class="text-xl md:text-2xl mb-8">Creating unforgettable moments and exceeding your every expectation.</p>
+                    <a href="#fleet" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full text-lg font-medium transition inline-block">Discover</a>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="hero-slide absolute inset-0 flex items-center justify-center bg-black bg-opacity-40 hidden" style="background-image: url('https://car-rental-demo1.vercel.app/images/slider/3.jpg');">
+                <div class="text-center text-white px-4 max-w-4xl">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4">Save Drivers</h1>
+                    <p class="text-xl md:text-2xl mb-8">Our experienced drivers are ready to accompany your journey.</p>
+                    <a href="#fleet" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full text-lg font-medium transition inline-block">Discover</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slider Controls -->
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center space-x-4">
+            <button id="prev" class="bg-white bg-opacity-30 hover:bg-opacity-50 text-white p-3 rounded-full transition">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="next" class="bg-white bg-opacity-30 hover:bg-opacity-50 text-white p-3 rounded-full transition">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Vehicle Fleet -->
+    <section id="fleet" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Vehicle Fleet</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Driving your dreams to reality with an exquisite fleet of versatile vehicles for unforgettable journeys.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Car 1 -->
+                <div class="car-card bg-white rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://car-rental-demo1.vercel.app/images/cars/jeep-renegade.jpg" alt="Jeep Renegade" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">Jeep Renegade</h3>
+                            <span class="text-blue-600 font-bold text-xl">$74/day</span>
+                        </div>
+                        <div class="flex space-x-4 mb-4">
+                            <span class="flex items-center text-gray-600"><i class="fas fa-user mr-1"></i> 5</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-door-open mr-1"></i> 2</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-suitcase mr-1"></i> 4</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">SUV</span>
+                        </div>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">Rent Now</button>
+                    </div>
+                </div>
+                
+                <!-- Car 2 -->
+                <div class="car-card bg-white rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://car-rental-demo1.vercel.app/images/cars/bmw-m5.jpg" alt="BMW M2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">BMW M2</h3>
+                            <span class="text-blue-600 font-bold text-xl">$36/day</span>
+                        </div>
+                        <div class="flex space-x-4 mb-4">
+                            <span class="flex items-center text-gray-600"><i class="fas fa-user mr-1"></i> 5</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-door-open mr-1"></i> 2</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-suitcase mr-1"></i> 4</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Sedan</span>
+                        </div>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">Rent Now</button>
+                    </div>
+                </div>
+                
+                <!-- Car 3 -->
+                <div class="car-card bg-white rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://car-rental-demo1.vercel.app/images/cars/ferrari-enzo.jpg" alt="Ferrari Enzo" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">Ferrari Enzo</h3>
+                            <span class="text-blue-600 font-bold text-xl">$85/day</span>
+                        </div>
+                        <div class="flex space-x-4 mb-4">
+                            <span class="flex items-center text-gray-600"><i class="fas fa-user mr-1"></i> 5</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-door-open mr-1"></i> 2</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-suitcase mr-1"></i> 4</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Exotic Car</span>
+                        </div>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">Rent Now</button>
+                    </div>
+                </div>
+                
+                <!-- Car 4 -->
+                <div class="car-card bg-white rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://car-rental-demo1.vercel.app/images/cars/ford-raptor.jpg" alt="Ford Raptor" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">Ford Raptor</h3>
+                            <span class="text-blue-600 font-bold text-xl">$59/day</span>
+                        </div>
+                        <div class="flex space-x-4 mb-4">
+                            <span class="flex items-center text-gray-600"><i class="fas fa-user mr-1"></i> 5</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-door-open mr-1"></i> 2</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-suitcase mr-1"></i> 4</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Truck</span>
+                        </div>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">Rent Now</button>
+                    </div>
+                </div>
+                
+                <!-- Car 5 -->
+                <div class="car-card bg-white rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://car-rental-demo1.vercel.app/images/cars/mini-cooper.jpg" alt="Mini Cooper" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">Mini Cooper</h3>
+                            <span class="text-blue-600 font-bold text-xl">$19/day</span>
+                        </div>
+                        <div class="flex space-x-4 mb-4">
+                            <span class="flex items-center text-gray-600"><i class="fas fa-user mr-1"></i> 5</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-door-open mr-1"></i> 2</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-suitcase mr-1"></i> 4</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Hatchback</span>
+                        </div>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">Rent Now</button>
+                    </div>
+                </div>
+                
+                <!-- Car 6 -->
+                <div class="car-card bg-white rounded-xl overflow-hidden shadow-lg transition duration-300">
+                    <img src="https://car-rental-demo1.vercel.app/images/cars/vw-polo.jpg" alt="VW Polo" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">VW Polo</h3>
+                            <span class="text-blue-600 font-bold text-xl">$79/day</span>
+                        </div>
+                        <div class="flex space-x-4 mb-4">
+                            <span class="flex items-center text-gray-600"><i class="fas fa-user mr-1"></i> 5</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-door-open mr-1"></i> 2</span>
+                            <span class="flex items-center text-gray-600"><i class="fas fa-suitcase mr-1"></i> 4</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">Hatchback</span>
+                        </div>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full text-lg font-medium transition">View All Vehicles</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10">
+                    <img src="https://car-rental-demo1.vercel.app/images/background/9.jpg" alt="Car Rental" class="rounded-xl shadow-lg w-full">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">We offer customers a wide range of commercial cars and luxury cars for any occasion.</h2>
+                    <p class="text-gray-600 mb-8">At our car rental agency, we believe that everyone deserves to experience the pleasure of driving a reliable and comfortable vehicle, regardless of their budget. We have curated a diverse fleet of well-maintained cars, ranging from sleek sedans to spacious SUVs, all at competitive prices. With our streamlined rental process, you can quickly and conveniently reserve your desired vehicle. Whether you need transportation for a business trip, family vacation, or simply want to enjoy a weekend getaway, we have flexible rental options to accommodate your schedule.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                            <span class="text-blue-600 text-3xl font-bold">0</span>
+                            <p class="text-gray-600 mt-2">Completed Orders</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                            <span class="text-blue-600 text-3xl font-bold">0</span>
+                            <p class="text-gray-600 mt-2">Happy Customers</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                            <span class="text-blue-600 text-3xl font-bold">0</span>
+                            <p class="text-gray-600 mt-2">Vehicles Fleet</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                            <span class="text-blue-600 text-3xl font-bold">0</span>
+                            <p class="text-gray-600 mt-2">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Features</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Discover a world of convenience, safety, and customization, paving the way for unforgettable adventures and seamless mobility solutions.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-crown text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">First class services</h3>
+                    <p class="text-gray-600">Where luxury meets exceptional care, creating unforgettable moments and exceeding your every expectation.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-road text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">24/7 road assistance</h3>
+                    <p class="text-gray-600">Reliable support when you need it most, keeping you on the move with confidence and peace of mind.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tag text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Quality at Minimum Expense</h3>
+                    <p class="text-gray-600">Unlocking affordable brilliance with elevating quality while minimizing costs for maximum value.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-map-marker-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Free Pick-Up & Drop-Off</h3>
+                    <p class="text-gray-600">Enjoy free pickup and drop-off services, adding an extra layer of ease to your car rental experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">What Our Clients Say</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Hear from our satisfied customers about their experiences with our car rental service.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white p-8 rounded-xl shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img src="https://car-rental-demo1.vercel.app/images/testimonial/1.jpg" alt="Olasupo Adaranijo" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Olasupo Adaranijo</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Wonderful experience with Rentaly. Consulted them for a wedding ceremony. And they delivered well to my utmost satisfaction and assigned to me was a respectful and reputable driver who gave us a smooth drive to the venue and drove us back home safely.he is steady with the wheel and also helped with luggages into the car. Top notch service."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-8 rounded-xl shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img src="https://car-rental-demo1.vercel.app/images/testimonial/2.jpg" alt="Abimbola Fernanda Iriekpen" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Abimbola Fernanda Iriekpen</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"He sent better cars than the ones we requested, and the drivers were very patient and helpful. I would highly recommend."</p>
+                </div>
+                
+                <div class="testimonial-card bg-white p-8 rounded-xl shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img src="https://car-rental-demo1.vercel.app/images/testimonial/3.jpg" alt="Samuel Obasoyi Ubi" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Samuel Obasoyi Ubi</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"With this company you're rest assured of a first class car pick solution in a style that entails luxury."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-blue-600 text-white" style="background-image: url('https://car-rental-demo1.vercel.app/images/background/3.jpg'); background-size: cover; background-position: center; background-blend-mode: multiply;">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Experience Premium Car Rental?</h2>
+                <p class="text-xl mb-8">Book your dream car today and enjoy the journey in style and comfort.</p>
+                <button class="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-full text-lg font-medium transition">Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Frequently Asked Questions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Find answers to common questions about our car rental services.</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="faq-item border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 hover:text-blue-600 focus:outline-none">
+                        <span>How do I get started with Car Rental?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden mt-2 text-gray-600">
+                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 hover:text-blue-600 focus:outline-none">
+                        <span>Can I rent a car with a debit card?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden mt-2 text-gray-600">
+                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 hover:text-blue-600 focus:outline-none">
+                        <span>What kind of Car Rental do I need?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden mt-2 text-gray-600">
+                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 hover:text-blue-600 focus:outline-none">
+                        <span>What is a rental car security deposit?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden mt-2 text-gray-600">
+                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 hover:text-blue-600 focus:outline-none">
+                        <span>Can I cancel or modify my reservation?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden mt-2 text-gray-600">
+                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item border-b border-gray-200 py-4">
+                    <button class="flex justify-between items-center w-full text-left font-medium text-gray-800 hover:text-blue-600 focus:outline-none">
+                        <span>Is it possible to extend my rental period?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden mt-2 text-gray-600">
+                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-car text-3xl text-blue-600 mr-2"></i>
+                        <span class="text-2xl font-bold">Rentaly</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Luxurious and affordable car rental service for all your needs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Vehicle Types</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">SUV</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Hatchback</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Crossover</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Convertible</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Sedan</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">More Types</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Sports Car</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Coupe</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Minivan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Station Wagon</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Truck</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Info</h3>
+                    <address class="not-italic text-gray-400">
+                        <p class="mb-2">0408 Omofade Cres, Omole Phase 1, Ojodu, Lagos, Nigeria</p>
+                        <p class="mb-2"><a href="tel:+2349069230487" class="hover:text-white">+234 906 923 0487</a></p>
+                        <p class="mb-2"><a href="mailto:info@rentaly.com" class="hover:text-white">info@rentaly.com</a></p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-gray-400">
+                <p>&copy; 2025 Rentaly RACHEAL GRACE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('hidden', i !== index);
+            });
+        }
+        
+        document.getElementById('next').addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        });
+        
+        document.getElementById('prev').addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        });
+        
+        // Auto slide change every 5 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 5000);
+        
+        // FAQ Accordion
+        const faqButtons = document.querySelectorAll('.faq-item button');
+        
+        faqButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                // Toggle content visibility
+                content.classList.toggle('hidden');
+                
+                // Rotate icon
+                icon.classList.toggle('rotate-180');
+                
+                // Close other open FAQs
+                faqButtons.forEach(otherButton => {
+                    if (otherButton !== button) {
+                        otherButton.nextElementSibling.classList.add('hidden');
+                        otherButton.querySelector('i').classList.remove('rotate-180');
+                    }
+                });
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
